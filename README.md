@@ -1,66 +1,84 @@
-# Système de Gestion des Retours (Sujet 6)
+# Gestion des retours de produits
 
-## 📖 Description du Projet
-Ce projet est une solution complète (Full-Stack) de **Gestion des Retours Produits**. L'objectif est d'assurer une traçabilité totale et une gestion stricte du flux de retours en entreprise, en respectant les principes d'une architecture propre.
+Application web full-stack de gestion des retours de produits, développée avec **Spring Boot, Angular, PostgreSQL et Docker**. Elle permet de gérer les demandes de retour, de contrôler leur validation et de suivre les modifications du stock.
 
-Les fonctionnalités majeures incluent :
-- **Gestion des rôles (JWT)** : Clients (CLIENT), Employés (EMPLOYE), Administrateurs (ADMIN) et Service Qualité (QUALITE).
-- **Processus de Validation** : Création, Validation, et Rejet de retours avec la mise à jour automatique des stocks.
-- **Traçabilité Totale (Audit Trail)** : Historique complet de chaque action (qui, quoi, quand).
-- **Dashboard Dynamique** : Vue globale sur les produits, le stock, les retours en attente et l'historique d'activité.
+## Fonctionnalités
 
-## 🛠️ Technologies Utilisées
-### Back-end
-- **Java 17** / **Spring Boot 3**
-- **Spring Data JPA** & **Hibernate**
-- **Spring Security** (Authentification stateless via JWT)
-- **Spring Validator** (Intégrité des données)
-- **Swagger / OpenAPI** (Documentation interactive de l'API)
+- 🔐 **Authentification sécurisée** avec JWT.
+- 👥 **Gestion des rôles** : client, employé, administrateur et qualité.
+- 📦 **Gestion des retours** : création, validation et refus des demandes.
+- 📊 **Tableau de bord** pour suivre l'activité.
+- 🏷️ **Mise à jour du stock** après le traitement des retours.
+- 📝 **Historique des opérations** pour assurer la traçabilité.
+- 📖 **Documentation de l'API** avec Swagger.
+- 🐳 **Déploiement avec Docker Compose**.
 
-### Front-end
-- **Angular 17** (Architecture modulaire, RxJS, HttpClient)
-- HTML5 / CSS3 (Design UI/UX premium et responsive)
+## Technologies utilisées
 
-### Base de données & Déploiement
-- **PostgreSQL**
-- **Docker** & **Docker Compose**
-- **Nginx** (Serveur web pour Angular)
+| Partie | Technologies |
+|---|---|
+| Backend | Java 17, Spring Boot 3 |
+| Sécurité | Spring Security, JWT |
+| Frontend | Angular 17, TypeScript, HTML, CSS |
+| Base de données | PostgreSQL |
+| ORM | Spring Data JPA, Hibernate |
+| API | REST, Swagger / OpenAPI |
+| Déploiement | Docker, Docker Compose, Nginx |
 
-## ⚙️ Instructions d'Installation et d'Exécution
+## Rôles des utilisateurs
 
-Le projet est entièrement "dockerisé" pour garantir un déploiement fiable sur n'importe quelle machine (ou sur une machine virtuelle cloud type Google Cloud Platform).
+- **CLIENT** : crée et suit ses demandes de retour.
+- **EMPLOYÉ** : traite les demandes de retour.
+- **ADMIN** : gère l'administration de l'application.
+- **QUALITÉ** : participe au contrôle des retours.
 
-### 🐳 Déploiement Rapide avec Docker (Recommandé)
-Assurez-vous d'avoir [Docker](https://docs.docker.com/get-docker/) et Docker Compose installés.
-1. Ouvrez un terminal à la racine du projet (là où se trouve le fichier `docker-compose.yml`).
-2. Lancez la commande suivante :
-   ```bash
-   docker-compose up -d --build
-   ```
-3. L'application est maintenant en ligne !
-   - **L'interface Web (Front-end)** : [http://localhost](http://localhost) (ou sur le port 4200 si vous accédez via http://localhost:4200)
-   - **L'API (Back-end)** : L'API répond sur le port 8081.
+## Architecture du projet
 
-### 💻 Déploiement en Mode Développement (Local)
-Si vous souhaitez exécuter le projet sans Docker (en local pour le code) :
-1. **Base de données** : Lancez une instance PostgreSQL locale sur le port 5432 avec l'utilisateur `postgres` et le mot de passe `0`. Créez une base nommée `gestion_retours`.
-2. **Back-end** : Allez dans le dossier `backend` et tapez :
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-3. **Front-end** : Allez dans le dossier `frontend` et tapez :
-   ```bash
-   npm install
-   npm start
-   ```
+```text
+SpringBoot-GestionRetour/
+├── backend/          # API Spring Boot
+├── frontend/         # Application Angular
+├── docker-compose.yml
+├── .gitignore
+└── README.md
+```
 
-## 📚 Documentation de l'API (Swagger)
-L'intégralité des endpoints REST est documentée et testable directement depuis le navigateur. Une fois le back-end lancé, accédez à la page Swagger UI :
-👉 **[http://localhost:8081/api/swagger-ui/index.html](http://localhost:8081/api/swagger-ui/index.html)**
+## Installation et lancement
 
-*(Pensez à récupérer un token JWT via la route de connexion et à l'insérer dans le bouton "Authorize" pour pouvoir tester les routes sécurisées).*
+### Prérequis
 
-## 🔒 Sécurité et Intégrité des données
-- L'intégrité est garantie par **Spring Validator** (annotations `@NotNull`, `@Email`, `@Size` présentes dans toutes les entités et contrôleurs via `@Valid`).
-- Le système de routage Angular intègre des `Guards` pour interdire l'accès aux pages non autorisées.
-- Le backend refuse toute opération sensible non authentifiée.
+- Git
+- Docker et Docker Compose
+
+### 1. Cloner le projet
+
+```bash
+git clone https://github.com/ghofranekhadhar/SpringBoot-GestionRetour.git
+cd SpringBoot-GestionRetour
+```
+
+### 2. Lancer l'application
+
+```bash
+docker-compose up -d --build
+```
+
+Cette commande construit et démarre les services configurés dans Docker Compose.
+
+### 3. Accéder à l'application
+
+- **Frontend** : `http://localhost:4200`
+- **Backend** : `http://localhost:8081`
+- **Documentation Swagger** : `http://localhost:8081/api/swagger-ui/index.html`
+
+Les adresses peuvent varier selon la configuration des ports dans le fichier `docker-compose.yml`.
+
+## Objectifs du projet
+
+Ce projet met en pratique le développement d'une application full-stack, la création d'API REST, la sécurisation des accès, la gestion d'une base de données relationnelle et la conteneurisation avec Docker.
+
+## Auteur
+
+**Ghofrane Khadhar**
+
+- GitHub : [ghofranekhadhar](https://github.com/ghofranekhadhar)
